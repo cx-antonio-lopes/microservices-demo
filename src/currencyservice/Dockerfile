@@ -33,6 +33,13 @@ RUN apk add --no-cache nodejs
 
 WORKDIR /usr/src/app
 
+LABEL org.opencontainers.image.title="currencyservice" \
+      org.opencontainers.image.authors="Antonio" \
+      org.opencontainers.image.description="currency service for microservices-demo" \
+      org.opencontainers.image.documentation="https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/README.md" \
+      org.source="https://github.com/christian-dior-couture/sch-front-newlook.git" \
+      org.revision=5796a2ac574506a7951c40cb317a73df9974d4aa
+
 COPY --from=builder /usr/src/app/node_modules ./node_modules
 
 COPY . .

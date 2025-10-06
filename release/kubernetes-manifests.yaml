@@ -34,6 +34,8 @@ spec:
         app: emailservice
     spec:
       serviceAccountName: emailservice
+      imagePullSecrets:
+      - name: regcred
       terminationGracePeriodSeconds: 5
       securityContext:
         fsGroup: 1000
@@ -49,7 +51,7 @@ spec:
               - ALL
           privileged: false
           readOnlyRootFilesystem: true
-        image: us-central1-docker.pkg.dev/google-samples/microservices-demo/emailservice:v0.10.3
+        image: checkmarx.jfrog.io/docker/antoniol/emailservice:4
         ports:
         - containerPort: 8080
         env:
@@ -542,6 +544,8 @@ spec:
         app: cartservice
     spec:
       serviceAccountName: cartservice
+      imagePullSecrets:
+      - name: regcred
       terminationGracePeriodSeconds: 5
       securityContext:
         fsGroup: 1000
@@ -557,7 +561,7 @@ spec:
               - ALL
           privileged: false
           readOnlyRootFilesystem: true
-        image: us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.3
+        image: checkmarx.jfrog.io/docker/antoniol/cartservice:4
         ports:
         - containerPort: 7070
         env:
@@ -772,6 +776,8 @@ spec:
         app: currencyservice
     spec:
       serviceAccountName: currencyservice
+      imagePullSecrets:
+      - name: regcred
       terminationGracePeriodSeconds: 5
       securityContext:
         fsGroup: 1000
@@ -787,7 +793,7 @@ spec:
               - ALL
           privileged: false
           readOnlyRootFilesystem: true
-        image: us-central1-docker.pkg.dev/google-samples/microservices-demo/currencyservice:v0.10.3
+        image: checkmarx.jfrog.io/docker/antoniol/currencyservice:4
         ports:
         - name: grpc
           containerPort: 7000
@@ -919,6 +925,8 @@ spec:
         app: adservice
     spec:
       serviceAccountName: adservice
+      imagePullSecrets:
+      - name: regcred
       terminationGracePeriodSeconds: 5
       securityContext:
         fsGroup: 1000
@@ -934,7 +942,7 @@ spec:
               - ALL
           privileged: false
           readOnlyRootFilesystem: true
-        image: us-central1-docker.pkg.dev/google-samples/microservices-demo/adservice:v0.10.3
+        image: checkmarx.jfrog.io/docker/antoniol/adservice:4
         ports:
         - containerPort: 9555
         env:

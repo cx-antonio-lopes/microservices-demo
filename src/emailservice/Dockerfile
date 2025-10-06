@@ -36,6 +36,13 @@ RUN apk update \
 
 WORKDIR /email_server
 
+LABEL org.opencontainers.image.title="emailservice" \
+      org.opencontainers.image.authors="Antonio" \
+      org.opencontainers.image.description="email service for microservices-demo" \
+      org.opencontainers.image.documentation="https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/README.md" \
+      src="https://github.com/christian-dior-couture/sch-front-newlook.git" \
+      rev=5796a2ac574506a7951c40cb317a73df9974d4aa
+
 # Grab packages from builder
 COPY --from=builder /usr/local/lib/python3.12/ /usr/local/lib/python3.12/
 

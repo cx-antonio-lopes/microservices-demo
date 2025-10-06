@@ -35,6 +35,14 @@ FROM eclipse-temurin:21.0.5_11-jre-alpine@sha256:4300bfe1e11f3dfc3e3512f39939f90
 #     rm -rf profiler_java_agent.tar.gz
 
 WORKDIR /app
+
+LABEL org.opencontainers.image.title="adservice" \
+      org.opencontainers.image.authors="Antonio" \
+      org.opencontainers.image.description="ad service for microservices-demo" \
+      org.opencontainers.image.documentation="https://github.com/GoogleCloudPlatform/microservices-demo/blob/main/README.md" \
+      org.opencontainers.image.source="https://github.com/christian-dior-couture/sch-front-newlook.git" \
+      org.opencontainers.image.revision=5796a2ac574506a7951c40cb317a73df9974d4aa
+
 COPY --from=builder /app .
 
 EXPOSE 9555
